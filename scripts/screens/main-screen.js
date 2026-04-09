@@ -1,0 +1,66 @@
+export const mainScreen = {
+  id: "main",
+  label: "Main",
+  build: function buildMainScreen(context) {
+    const moduleRegistry = context.moduleRegistry;
+
+    const root = document.createElement("section");
+    root.className = "screen screen-main";
+
+    const topRegion = document.createElement("div");
+    topRegion.className = "region-top";
+
+    const header = document.createElement("div");
+    header.className = "screen-header";
+    header.textContent = "WALL DASHBOARD";
+
+    const clockRegion = document.createElement("div");
+    clockRegion.className = "region-clock";
+
+    const dateRegion = document.createElement("div");
+    dateRegion.className = "region-date";
+
+    const weatherRegion = document.createElement("div");
+    weatherRegion.className = "region-weather";
+
+    const placeholderRegion = document.createElement("div");
+    placeholderRegion.className = "region-placeholder";
+
+    topRegion.appendChild(header);
+    topRegion.appendChild(clockRegion);
+    topRegion.appendChild(dateRegion);
+
+    root.appendChild(topRegion);
+    root.appendChild(weatherRegion);
+    root.appendChild(placeholderRegion);
+
+    const instances = [
+      moduleRegistry.clock(),
+      moduleRegistry.date(),
+      moduleRegistry.weather(),
+      moduleRegistry.placeholder()
+    ];
+
+    instances[0].render(clockRegion);
+    instances[1].render(dateRegion);
+    instances[2].render(weatherRegion);
+    instances[3].render(placeholderRegion);
+
+    for (let i = 0; i < instances.length; i += 1) {
+      if (instances[i] && typeof instances[i].start === "function") {
+        instances[i].start();
+      }
+    }
+
+    return {
+      element: root,
+      teardown: function teardown() {
+        for (let i = 0; i < instances.length; i += 1) {
+          if (instances[i] && typeof instances[i].stop === "function") {
+            instances[i].stop();
+          }
+        }
+      }
+    };
+  }
+};

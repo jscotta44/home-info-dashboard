@@ -1,0 +1,133 @@
+.module {
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
+}
+
+.module-clock {
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.module-clock__time {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  color: var(--text-strong);
+  font-size: 16.6vw;
+  white-space: nowrap;
+  text-shadow: 0 0 28px rgba(140, 180, 255, 0.08);
+}
+
+.module-clock--night .module-clock__time {
+  font-size: 19vw;
+  color: #d3dbee;
+  text-shadow: 0 0 18px rgba(130, 150, 190, 0.06);
+  opacity: 0.78;
+}
+
+.module-date {
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.module-date__text {
+  font-size: 3.2vw;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+}
+
+.module-date--night .module-date__text {
+  font-size: 2.4vw;
+  color: #9da9bd;
+}
+
+.module-panel {
+  min-width: 280px;
+  max-width: 350px;
+  min-height: 160px;
+  padding: 14px 16px;
+}
+
+.module-panel__title {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.module-panel__body {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.module-panel__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.module-panel__label {
+  color: var(--text-muted);
+  margin-right: 16px;
+}
+
+.module-panel__value {
+  color: var(--text-strong);
+  font-weight: 500;
+  text-align: right;
+}
+
+.module-panel__state {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.manual-nav {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 20;
+}
+
+.manual-nav.is-hidden {
+  display: none;
+}
+
+.nav-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid #4d5768;
+  background: rgba(255, 255, 255, 0.03);
+  opacity: 0.45;
+}
+
+.nav-dot.is-active {
+  opacity: 0.95;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(127, 184, 255, 0.13);
+}
+
+.nav-dot:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(127, 184, 255, 0.25);
+}
+
+/* iPad Air 2 class landscape tuning: slightly larger main clock for 4:3 wall readability */
+@media (orientation: landscape) and (min-width: 980px) and (max-width: 1100px) and (min-height: 700px) and (max-height: 820px) {
+  .screen-main .module-clock__time {
+    font-size: 17.8vw;
+  }
+}
