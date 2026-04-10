@@ -9,14 +9,18 @@ export const config = {
   },
   weather: {
     enabled: true,
-    provider: "mock",
+    provider: "open-meteo",
     location: {
-      name: "Sample Location",
-      latitude: 41.8781,
-      longitude: -87.6298
+      name: "Ross Barnett Reservoir",
+      latitude: 32.4449,
+      longitude: -90.0821
     },
     units: "imperial",
     refreshIntervalMinutes: 15
+  },
+  sailingRez: {
+    title: "Sailing on the Rez",
+    subtitle: "Beginner Helmsman · Pleasure Sailing"
   },
   placeholderPanel: {
     title: "Info Panel",

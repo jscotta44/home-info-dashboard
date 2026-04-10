@@ -2,6 +2,8 @@ function buildMockWeather(units) {
   const now = new Date();
   const hour = now.getHours();
   const shift = ((hour % 6) - 2) * 0.7;
+  const windUnit = units === "metric" ? "kmh" : "mph";
+  const hourly = buildMockHourly(now, windUnit);
 
   const baseF = {
     temperature: 72,
@@ -22,14 +24,61 @@ function buildMockWeather(units) {
   return {
     temperature: base.temperature + shift,
     condition: "Partly Cloudy",
+    weatherCode: 2,
     high: base.high + shift,
     low: base.low + shift,
     humidity: 48,
     wind: units === "metric" ? "13 km/h NE" : "8 mph NE",
+    windSpeed: units === "metric" ? 13 : 8,
+    windGust: units === "metric" ? 19 : 12,
+    windSpeedKts: units === "metric" ? 7 : 7,
+    windGustKts: units === "metric" ? 10 : 10,
     feelsLike: base.feelsLike + shift,
     precipitationChance: 15,
+    hourly: hourly,
     updatedAt: now
   };
+}
+
+function buildMockHourly(now, windUnit) {
+  const time = [];
+  const windSpeed = [];
+  const windGust = [];
+  const weatherCode = [];
+  const precipitationChance = [];
+  const baseHour = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0, 0, 0);
+
+  for (let i = 0; i < 16; i += 1) {
+    const ts = new Date(baseHour.getTime() + i * 60 * 60 * 1000);
+    const bias = Math.sin(i / 2.1) * 1.6;
+    const speedKts = 7.5 + bias;
+    const gustKts = speedKts + 2.4 + Math.abs(Math.cos(i / 2.7));
+    const speed = windUnit === "kmh" ? speedKts / 0.539957 : speedKts / 0.868976;
+    const gust = windUnit === "kmh" ? gustKts / 0.539957 : gustKts / 0.868976;
+
+    time.push(formatLocalHourTimestamp(ts));
+    windSpeed.push(Math.max(0, Math.round(speed * 10) / 10));
+    windGust.push(Math.max(0, Math.round(gust * 10) / 10));
+    weatherCode.push(i >= 11 && i <= 12 ? 3 : 2);
+    precipitationChance.push(i >= 13 ? 28 : 12);
+  }
+
+  return {
+    time: time,
+    windSpeed: windSpeed,
+    windGust: windGust,
+    weatherCode: weatherCode,
+    precipitationChance: precipitationChance,
+    windUnit: windUnit
+  };
+}
+
+function formatLocalHourTimestamp(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hour = String(date.getHours()).padStart(2, "0");
+  return year + "-" + month + "-" + day + "T" + hour + ":00";
 }
 
 async function fetchFromOpenMeteo(location, units) {
@@ -42,7 +91,8 @@ async function fetchFromOpenMeteo(location, units) {
   const query = [
     "latitude=" + encodeURIComponent(location.latitude),
     "longitude=" + encodeURIComponent(location.longitude),
-    "current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+    "current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m",
+    "hourly=weather_code,wind_speed_10m,wind_gusts_10m,precipitation_probability",
     "daily=temperature_2m_max,temperature_2m_min",
     "timezone=auto",
     "temperature_unit=" + tempUnit,
@@ -63,12 +113,33 @@ async function fetchFromOpenMeteo(location, units) {
   return {
     temperature: json.current ? json.current.temperature_2m : NaN,
     condition: weatherCodeToLabel(code),
+    weatherCode: code,
     high: json.daily && json.daily.temperature_2m_max ? json.daily.temperature_2m_max[0] : NaN,
     low: json.daily && json.daily.temperature_2m_min ? json.daily.temperature_2m_min[0] : NaN,
     humidity: json.current ? json.current.relative_humidity_2m : NaN,
+    windSpeed: json.current ? json.current.wind_speed_10m : NaN,
+    windGust: json.current ? json.current.wind_gusts_10m : NaN,
     wind: json.current ? Math.round(json.current.wind_speed_10m) + " " + (units === "metric" ? "km/h" : "mph") : "--",
     feelsLike: json.current ? json.current.apparent_temperature : NaN,
-    precipitationChance: null,
+    precipitationChance:
+      json.hourly &&
+      Array.isArray(json.hourly.precipitation_probability) &&
+      json.hourly.precipitation_probability.length > 0
+        ? Number(json.hourly.precipitation_probability[0])
+        : null,
+    hourly: {
+      time: json.hourly && Array.isArray(json.hourly.time) ? json.hourly.time : [],
+      windSpeed:
+        json.hourly && Array.isArray(json.hourly.wind_speed_10m) ? json.hourly.wind_speed_10m : [],
+      windGust:
+        json.hourly && Array.isArray(json.hourly.wind_gusts_10m) ? json.hourly.wind_gusts_10m : [],
+      weatherCode: json.hourly && Array.isArray(json.hourly.weather_code) ? json.hourly.weather_code : [],
+      precipitationChance:
+        json.hourly && Array.isArray(json.hourly.precipitation_probability)
+          ? json.hourly.precipitation_probability
+          : [],
+      windUnit: units === "metric" ? "kmh" : "mph"
+    },
     updatedAt: new Date()
   };
 }

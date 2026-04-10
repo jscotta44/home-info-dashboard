@@ -5,6 +5,7 @@ import { createWeatherService } from "./services/weather-service.js";
 import { createClockModule } from "./modules/clock.js";
 import { createDateModule } from "./modules/date.js";
 import { createWeatherModule } from "./modules/weather.js";
+import { createSailingRezModule } from "./modules/sailing-rez.js";
 import { createPlaceholderModule } from "./modules/placeholder.js";
 import { mainScreen } from "./screens/main-screen.js";
 import { nightScreen } from "./screens/night-screen.js";
@@ -52,6 +53,19 @@ function bootstrap() {
             weatherService: weatherService
           },
           override
+        )
+      );
+    },
+    sailingRez: function sailingRez(override) {
+      return createSailingRezModule(
+        merge(
+          {
+            enabled: config.weather.enabled,
+            units: config.weather.units,
+            refreshIntervalMinutes: config.weather.refreshIntervalMinutes,
+            weatherService: weatherService
+          },
+          merge(config.sailingRez, override)
         )
       );
     },

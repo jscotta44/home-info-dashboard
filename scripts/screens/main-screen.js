@@ -38,7 +38,7 @@ export const mainScreen = {
       moduleRegistry.clock(),
       moduleRegistry.date(),
       moduleRegistry.weather(),
-      moduleRegistry.placeholder()
+      moduleRegistry.sailingRez()
     ];
 
     instances[0].render(clockRegion);
