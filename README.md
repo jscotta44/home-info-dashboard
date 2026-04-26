@@ -9,9 +9,15 @@ A lightweight, static web dashboard for a wall-mounted iPad (Safari-compatible, 
   - Date
   - Compact weather panel
   - Right-side placeholder/info panel
+- Full-screen Weather detail page
+- Full-screen Sailing on the Rez detail page
 - Secondary `Night Clock` screen
 - Modular module and screen architecture
-- Manual screen switching (subtle nav dots)
+- Touch-first page navigation:
+  - Swipe between enabled pages
+  - Tap Weather or Sailing cards to open detail pages
+  - Tap the clock or detail page `Pages` control to open the page menu
+  - Use subtle page indicators for direct switching
 - Optional timed screen rotation
 - Scaffold for time-window screen rules
 - Safe weather fallback behavior
@@ -54,8 +60,8 @@ Edit `/scripts/config.js` to control:
 - Date format style
 - Weather enabled/provider/location/refresh interval
 - Placeholder panel title and lines
-- Enabled screens and default screen
-- Manual nav visibility
+- Enabled pages, page order, and default screen
+- Page indicator visibility
 - Rotation enabled + interval
 - Scheduled screen rule scaffold
 
@@ -74,3 +80,4 @@ To use live weather, switch to `open-meteo` and set coordinates in `config.weath
 - Screens are declared in `/scripts/screens/` and composed from module instances.
 - Modules are in `/scripts/modules/` and expose a lightweight `render/start/stop` lifecycle.
 - Add new screens by creating a new screen file and registering it in `/scripts/app.js`.
+- `config.screens.enabled` controls the available page order for swipes, indicators, and the page menu.

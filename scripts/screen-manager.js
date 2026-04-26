@@ -40,6 +40,14 @@ export function createScreenManager(options) {
     return activeScreenId;
   }
 
+  function getScreenMeta(id) {
+    return registry[id] || null;
+  }
+
+  function getActiveIndex() {
+    return enabledScreenIds.indexOf(activeScreenId);
+  }
+
   function teardownActive() {
     if (activeInstance && typeof activeInstance.teardown === "function") {
       activeInstance.teardown();
@@ -113,6 +121,26 @@ export function createScreenManager(options) {
     return true;
   }
 
+  function switchByOffset(offset, meta) {
+    if (enabledScreenIds.length < 2) {
+      return false;
+    }
+
+    const currentIndex = getActiveIndex();
+    const safeIndex = currentIndex === -1 ? 0 : currentIndex;
+    const nextIndex = (safeIndex + offset + enabledScreenIds.length) % enabledScreenIds.length;
+
+    return switchScreen(enabledScreenIds[nextIndex], meta);
+  }
+
+  function switchNext(meta) {
+    return switchByOffset(1, meta);
+  }
+
+  function switchPrevious(meta) {
+    return switchByOffset(-1, meta);
+  }
+
   function destroy() {
     teardownActive();
     activeScreenId = null;
@@ -124,7 +152,11 @@ export function createScreenManager(options) {
     setEnabledScreens,
     getEnabledScreenIds,
     getActiveScreenId,
+    getScreenMeta,
+    getActiveIndex,
     switchScreen,
+    switchNext,
+    switchPrevious,
     destroy
   };
 }

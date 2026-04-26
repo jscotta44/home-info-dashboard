@@ -6,6 +6,7 @@ export const mainScreen = {
 
     const root = document.createElement("section");
     root.className = "screen screen-main";
+    const navigation = context.navigation || {};
 
     const topRegion = document.createElement("div");
     topRegion.className = "region-top";
@@ -35,10 +36,27 @@ export const mainScreen = {
     root.appendChild(placeholderRegion);
 
     const instances = [
-      moduleRegistry.clock(),
+      moduleRegistry.clock({
+        onActivate: navigation.openPageMenu,
+        activateLabel: "Open page menu"
+      }),
       moduleRegistry.date(),
-      moduleRegistry.weather(),
-      moduleRegistry.sailingRez()
+      moduleRegistry.weather({
+        onActivate: function openWeather() {
+          if (typeof navigation.switchTo === "function") {
+            navigation.switchTo("weather", { reason: "card" });
+          }
+        },
+        activateLabel: "Open weather page"
+      }),
+      moduleRegistry.sailingRez({
+        onActivate: function openSailing() {
+          if (typeof navigation.switchTo === "function") {
+            navigation.switchTo("sailing", { reason: "card" });
+          }
+        },
+        activateLabel: "Open sailing page"
+      })
     ];
 
     instances[0].render(clockRegion);

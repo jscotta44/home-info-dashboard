@@ -4,6 +4,32 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
 }
 
+.module--interactive {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.module--interactive:hover {
+  border-color: rgba(127, 184, 255, 0.48);
+  background-color: rgba(127, 184, 255, 0.035);
+}
+
+.module--interactive:focus {
+  outline: none;
+  border-color: rgba(127, 184, 255, 0.72);
+  box-shadow: 0 0 0 3px rgba(127, 184, 255, 0.14);
+}
+
+.module-clock.module--interactive {
+  border-radius: 18px;
+  padding: 4px 16px;
+}
+
 .module-clock {
   border: 0;
   background: transparent;
@@ -90,6 +116,28 @@
   font-size: 14px;
 }
 
+.screen-detail .module-panel {
+  padding: 28px 30px;
+}
+
+.screen-detail .module-panel__title {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.screen-detail .module-panel__body {
+  font-size: clamp(18px, 2.2vw, 26px);
+}
+
+.screen-detail .module-panel__row {
+  margin-bottom: 16px;
+}
+
+.screen-detail .module-panel__state {
+  font-size: 16px;
+  margin-top: 22px;
+}
+
 .module-sailing {
   display: flex;
   flex-direction: column;
@@ -145,14 +193,29 @@
   font-weight: 600;
 }
 
+.screen-detail .module-sailing__subtitle {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.screen-detail .module-sailing__verdict {
+  font-size: clamp(34px, 4.5vw, 58px);
+  max-width: 12em;
+}
+
+.screen-detail .module-sailing__explanation {
+  font-size: clamp(18px, 2.2vw, 25px);
+  max-width: 30em;
+}
+
 .manual-nav {
   position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 6px;
   z-index: 20;
 }
 
@@ -161,23 +224,100 @@
 }
 
 .nav-dot {
-  width: 20px;
-  height: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  opacity: 0.55;
+  position: relative;
+}
+
+.nav-dot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
   border: 1px solid #4d5768;
-  background: rgba(255, 255, 255, 0.03);
-  opacity: 0.45;
+  background: rgba(255, 255, 255, 0.04);
+  transform: translate(-50%, -50%);
 }
 
 .nav-dot.is-active {
   opacity: 0.95;
+}
+
+.nav-dot.is-active::before {
+  width: 20px;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(127, 184, 255, 0.13);
+  background: rgba(127, 184, 255, 0.36);
 }
 
 .nav-dot:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(127, 184, 255, 0.25);
+}
+
+.page-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(6, 8, 12, 0.74);
+  backdrop-filter: blur(14px);
+}
+
+.page-menu.is-open {
+  display: flex;
+}
+
+.page-menu__panel {
+  width: min(440px, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(13, 17, 24, 0.94);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+}
+
+.page-menu__title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.page-menu__list {
+  display: grid;
+  gap: 8px;
+}
+
+.page-menu__item {
+  min-height: 56px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 0 18px;
+  text-align: left;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.page-menu__item.is-active {
+  border-color: rgba(127, 184, 255, 0.72);
+  color: var(--text-strong);
+  background: rgba(127, 184, 255, 0.1);
+}
+
+.page-menu__item:focus,
+.page-menu__item:hover {
+  outline: none;
+  border-color: rgba(127, 184, 255, 0.64);
+  box-shadow: 0 0 0 3px rgba(127, 184, 255, 0.13);
 }
 
 /* iPad Air 2 class landscape tuning: slightly larger main clock for 4:3 wall readability */

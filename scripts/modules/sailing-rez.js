@@ -20,6 +20,20 @@ export function createSailingRezModule(options) {
     rootEl.className = "module module-panel module-sailing";
     rootEl.setAttribute("aria-label", "Sailing recommendation panel");
 
+    if (typeof config.onActivate === "function") {
+      rootEl.classList.add("module--interactive");
+      rootEl.setAttribute("role", "button");
+      rootEl.setAttribute("tabindex", "0");
+      rootEl.setAttribute("aria-label", config.activateLabel || "Open sailing page");
+      rootEl.addEventListener("click", config.onActivate);
+      rootEl.addEventListener("keydown", function onKeyDown(event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          config.onActivate(event);
+        }
+      });
+    }
+
     const title = document.createElement("div");
     title.className = "module-panel__title";
     title.textContent = config.title || "Sailing on the Rez";

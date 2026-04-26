@@ -32,7 +32,7 @@ export const config = {
   },
   screens: {
     defaultScreenId: "main",
-    enabled: ["main", "night"],
+    enabled: ["main", "weather", "sailing", "night"],
     manualNavVisible: true
   },
   rotation: {

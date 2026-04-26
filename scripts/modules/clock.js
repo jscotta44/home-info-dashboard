@@ -13,6 +13,20 @@ export function createClockModule(options) {
     rootEl.className = "module module-clock" + (config.variantClass ? " " + config.variantClass : "");
     rootEl.setAttribute("aria-label", "Current time");
 
+    if (typeof config.onActivate === "function") {
+      rootEl.classList.add("module--interactive");
+      rootEl.setAttribute("role", "button");
+      rootEl.setAttribute("tabindex", "0");
+      rootEl.setAttribute("aria-label", config.activateLabel || "Open page menu");
+      rootEl.addEventListener("click", config.onActivate);
+      rootEl.addEventListener("keydown", function onKeyDown(event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          config.onActivate(event);
+        }
+      });
+    }
+
     timeEl = document.createElement("div");
     timeEl.className = "module-clock__time";
 
