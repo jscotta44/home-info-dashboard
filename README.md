@@ -9,8 +9,10 @@ A lightweight, static web dashboard for a wall-mounted iPad (Safari-compatible, 
   - Date
   - Compact weather panel
   - Right-side placeholder/info panel
+  - Compact Mississippi Powerball and Mega Millions jackpot strip
 - Full-screen Weather detail page
 - Full-screen Sailing on the Rez detail page
+- Full-screen Lottery detail page with cash value and estimated take-home
 - Secondary `Night Clock` screen
 - Modular module and screen architecture
 - Touch-first page navigation:
@@ -36,6 +38,7 @@ A lightweight, static web dashboard for a wall-mounted iPad (Safari-compatible, 
 - `/scripts/utils/time.js` timer and time-window helpers
 - `/scripts/utils/format.js` display formatting helpers
 - `/scripts/services/weather-service.js` weather provider abstraction + mock default
+- `/netlify/functions/lottery-jackpots.mjs` live Mississippi Lottery jackpot parser endpoint
 - `/scripts/modules/*.js` reusable dashboard modules
 - `/scripts/screens/*.js` screen composition definitions
 
@@ -59,6 +62,7 @@ Edit `/scripts/config.js` to control:
 - Clock mode (`12h` or `24h`), seconds visibility
 - Date format style
 - Weather enabled/provider/location/refresh interval
+- Lottery enabled/source URLs/refresh interval/tax estimate defaults
 - Placeholder panel title and lines
 - Enabled pages, page order, and default screen
 - Page indicator visibility
@@ -74,6 +78,16 @@ To use live weather, switch to `open-meteo` and set coordinates in `config.weath
 - Provider logic lives in `/scripts/services/weather-service.js`
 - The weather module (`/scripts/modules/weather.js`) consumes normalized data and remains provider-agnostic
 - Any fetch failure returns a safe state and shows `Weather unavailable` without breaking layout
+
+## Lottery Jackpots
+
+Live Powerball and Mega Millions data is fetched through the Netlify function at
+`/.netlify/functions/lottery-jackpots`. Static local serving without Netlify will
+show the safe unavailable state for lottery data.
+
+The Lottery detail page estimates take-home from each game's cash value using
+the configured 2026 single-filer federal brackets and Mississippi's 2026 state
+rate. It is an estimate only, not tax advice.
 
 ## Screens and Modules
 

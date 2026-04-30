@@ -208,6 +208,173 @@
   max-width: 30em;
 }
 
+.module-lottery {
+  display: flex;
+  flex-direction: column;
+}
+
+.module-lottery__title {
+  margin-bottom: 8px;
+}
+
+.module-lottery__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.module-lottery__game {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.module-lottery__game-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 7px;
+}
+
+.module-lottery__logo {
+  width: 92px;
+  height: 34px;
+  object-fit: contain;
+  object-position: left center;
+  flex: 0 0 auto;
+}
+
+.module-lottery__name {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module-lottery__jackpot {
+  color: var(--text-strong);
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.module-lottery__next {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.module-lottery__state {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12px;
+}
+
+.screen-main .module-lottery--compact {
+  min-height: 0;
+  padding: 12px 14px;
+}
+
+.screen-main .module-lottery--compact .module-lottery__body {
+  flex: 1;
+  align-items: stretch;
+}
+
+.screen-main .module-lottery--compact .module-lottery__game {
+  justify-content: center;
+}
+
+.module-lottery--detail {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  padding: 22px;
+}
+
+.module-lottery--detail .module-lottery__title {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.module-lottery--detail .module-lottery__body {
+  flex: 1;
+  gap: 16px;
+}
+
+.module-lottery--detail .module-lottery__game {
+  padding: 18px;
+}
+
+.module-lottery--detail .module-lottery__logo {
+  width: 148px;
+  height: 56px;
+}
+
+.module-lottery--detail .module-lottery__name {
+  font-size: 15px;
+}
+
+.module-lottery--detail .module-lottery__jackpot {
+  font-size: clamp(38px, 5vw, 66px);
+  margin-top: 8px;
+}
+
+.module-lottery--detail .module-lottery__next {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.module-lottery__facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.module-lottery__fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 10px;
+}
+
+.module-lottery__fact-label {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.module-lottery__fact-value {
+  color: var(--text-strong);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.module-lottery__fact--takehome .module-lottery__fact-value {
+  color: #b7f1ce;
+  font-size: clamp(24px, 2.7vw, 36px);
+}
+
+.module-lottery__note {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
 .manual-nav {
   position: absolute;
   left: 50%;
@@ -324,5 +491,16 @@
 @media (orientation: landscape) and (min-width: 980px) and (max-width: 1100px) and (min-height: 700px) and (max-height: 820px) {
   .screen-main .module-clock__time {
     font-size: 17.8vw;
+  }
+}
+
+@media (max-width: 760px) {
+  .module-lottery__body,
+  .module-lottery--detail .module-lottery__body {
+    grid-template-columns: 1fr;
+  }
+
+  .module-lottery__jackpot {
+    white-space: normal;
   }
 }

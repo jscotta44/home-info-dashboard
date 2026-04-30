@@ -2,12 +2,15 @@ import { config } from "./config.js";
 import { createScreenManager } from "./screen-manager.js";
 import { createScheduler } from "./scheduler.js";
 import { createWeatherService } from "./services/weather-service.js";
+import { createLotteryService } from "./services/lottery-service.js";
 import { createClockModule } from "./modules/clock.js";
 import { createDateModule } from "./modules/date.js";
 import { createWeatherModule } from "./modules/weather.js";
 import { createSailingRezModule } from "./modules/sailing-rez.js";
+import { createLotteryModule } from "./modules/lottery.js";
 import { createPlaceholderModule } from "./modules/placeholder.js";
 import { mainScreen } from "./screens/main-screen.js";
+import { lotteryScreen } from "./screens/lottery-screen.js";
 import { weatherScreen } from "./screens/weather-screen.js";
 import { sailingScreen } from "./screens/sailing-screen.js";
 import { nightScreen } from "./screens/night-screen.js";
@@ -38,6 +41,7 @@ function bootstrap() {
   }
 
   const weatherService = createWeatherService(config.weather);
+  const lotteryService = createLotteryService(config.lottery);
 
   const moduleRegistry = {
     clock: function clock(override) {
@@ -72,6 +76,19 @@ function bootstrap() {
         )
       );
     },
+    lottery: function lottery(override) {
+      return createLotteryModule(
+        merge(
+          {
+            enabled: config.lottery.enabled,
+            games: config.lottery.games,
+            refreshIntervalMinutes: config.lottery.refreshIntervalMinutes,
+            lotteryService: lotteryService
+          },
+          override
+        )
+      );
+    },
     placeholder: function placeholder(override) {
       return createPlaceholderModule(merge(config.placeholderPanel, override));
     }
@@ -81,7 +98,8 @@ function bootstrap() {
     config: config,
     moduleRegistry: moduleRegistry,
     services: {
-      weatherService: weatherService
+      weatherService: weatherService,
+      lotteryService: lotteryService
     },
     navigation: null
   };
@@ -92,7 +110,7 @@ function bootstrap() {
     onChange: onScreenChanged
   });
 
-  const allScreens = [mainScreen, weatherScreen, sailingScreen, nightScreen];
+  const allScreens = [mainScreen, lotteryScreen, weatherScreen, sailingScreen, nightScreen];
   screenManager.registerMany(allScreens);
   screenManager.setEnabledScreens(config.screens.enabled || []);
 

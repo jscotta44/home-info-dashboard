@@ -27,6 +27,9 @@ export const mainScreen = {
     const placeholderRegion = document.createElement("div");
     placeholderRegion.className = "region-placeholder";
 
+    const lotteryRegion = document.createElement("div");
+    lotteryRegion.className = "region-lottery";
+
     topRegion.appendChild(header);
     topRegion.appendChild(clockRegion);
     topRegion.appendChild(dateRegion);
@@ -34,6 +37,7 @@ export const mainScreen = {
     root.appendChild(topRegion);
     root.appendChild(weatherRegion);
     root.appendChild(placeholderRegion);
+    root.appendChild(lotteryRegion);
 
     const instances = [
       moduleRegistry.clock({
@@ -56,6 +60,15 @@ export const mainScreen = {
           }
         },
         activateLabel: "Open sailing page"
+      }),
+      moduleRegistry.lottery({
+        mode: "compact",
+        onActivate: function openLottery() {
+          if (typeof navigation.switchTo === "function") {
+            navigation.switchTo("lottery", { reason: "card" });
+          }
+        },
+        activateLabel: "Open lottery page"
       })
     ];
 
@@ -63,6 +76,7 @@ export const mainScreen = {
     instances[1].render(dateRegion);
     instances[2].render(weatherRegion);
     instances[3].render(placeholderRegion);
+    instances[4].render(lotteryRegion);
 
     for (let i = 0; i < instances.length; i += 1) {
       if (instances[i] && typeof instances[i].start === "function") {
